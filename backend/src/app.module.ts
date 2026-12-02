@@ -10,6 +10,7 @@ import { RolesGuard } from './common/guards/roles.guard';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { DatabaseModule } from './database/database.module';
 import { typeOrmOptions } from './database/typeorm.config';
+import { HealthController } from './health.controller';
 import { DocumentsModule } from './documents/documents.module';
 import { InsuranceModule } from './insurance/insurance.module';
 import { RecordsModule } from './records/records.module';
@@ -40,6 +41,7 @@ import { UsersModule } from './users/users.module';
     DashboardModule,
     DatabaseModule,
   ],
+  controllers: [HealthController],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },

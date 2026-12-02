@@ -70,6 +70,6 @@ export class User {
   @Column({ nullable: true, select: false })
   signaturePinHash?: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }

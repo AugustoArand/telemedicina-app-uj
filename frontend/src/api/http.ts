@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const http = axios.create({ baseURL: '/api' });
+export const http = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
 
 http.interceptors.request.use((config) => {
   const token = localStorage.getItem('ht_token');

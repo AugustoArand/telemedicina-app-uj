@@ -15,7 +15,7 @@ export class Appointment {
   @ManyToOne(() => User, { onDelete: 'CASCADE' })
   doctor: User;
 
-  @Column({ type: 'datetime' })
+  @Column({ type: 'timestamptz' })
   startsAt: Date;
 
   @Column({ default: 30 })
@@ -40,6 +40,6 @@ export class Appointment {
   @Column()
   roomCode: string;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }

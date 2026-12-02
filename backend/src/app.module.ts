@@ -9,6 +9,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { DatabaseModule } from './database/database.module';
+import { typeOrmOptions } from './database/typeorm.config';
 import { DocumentsModule } from './documents/documents.module';
 import { InsuranceModule } from './insurance/insurance.module';
 import { RecordsModule } from './records/records.module';
@@ -19,13 +20,8 @@ import { UsersModule } from './users/users.module';
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: 'better-sqlite3',
-        database: config.get('DATABASE_PATH', 'healthtech.sqlite'),
-        autoLoadEntities: true,
-        // Em produção, troque por migrations e um banco como PostgreSQL.
-        synchronize: true,
-      }),
+      // Migrations rodam automaticamente na inicialização (migrationsRun).
+      useFactory: () => ({ ...typeOrmOptions(), autoLoadEntities: true }),
     }),
     JwtModule.registerAsync({
       global: true,

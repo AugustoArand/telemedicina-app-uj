@@ -35,6 +35,6 @@ export class ClinicalNote {
   @Column({ type: 'simple-json', nullable: true })
   vitals?: Vitals;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }

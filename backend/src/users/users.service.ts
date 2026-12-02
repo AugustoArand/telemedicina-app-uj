@@ -108,11 +108,11 @@ export class UsersService {
       .leftJoinAndSelect('p.insurancePlan', 'plan')
       .where('p.role = :role', { role: Role.PATIENT })
       .andWhere(
-        'p.id IN (SELECT a.patientId FROM appointments a WHERE a.doctorId = :doctorId)',
+        'p.id IN (SELECT a."patientId" FROM appointments a WHERE a."doctorId" = :doctorId)',
         { doctorId },
       )
       .orderBy('p.name', 'ASC');
-    if (search) qb.andWhere('(p.name LIKE :q OR p.cpf LIKE :q)', { q: `%${search}%` });
+    if (search) qb.andWhere('(p.name ILIKE :q OR p.cpf ILIKE :q)', { q: `%${search}%` });
     return qb.getMany();
   }
 

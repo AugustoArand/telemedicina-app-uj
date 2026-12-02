@@ -1,0 +1,13 @@
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	# Arquivos com hash podem ficar em cache por muito tempo
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	# Fallback de SPA (vue-router em modo history)
+	try_files {path} /index.html
+	file_server
+}

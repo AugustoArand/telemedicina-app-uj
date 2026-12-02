@@ -5,12 +5,33 @@ Monorepo com **backend NestJS** (`backend/`) e **frontend Vue 3** (`frontend/`).
 ## Como rodar
 
 ```bash
-# API (http://localhost:3000/api) — cria e popula o SQLite na primeira execução
+# Banco PostgreSQL local
+docker compose up -d
+
+# API (http://localhost:3000/api) — aplica as migrations e popula o banco na primeira execução
 cd backend && npm install && cp .env.example .env && npm run start:dev
 
 # Web (http://localhost:5173) — faz proxy de /api para a API
 cd frontend && npm install && npm run dev
 ```
+
+### Migrations
+Depois de alterar uma entidade, gere e versione a migration:
+
+```bash
+cd backend && npm run migration:generate -- src/database/migrations/NomeDaMudanca
+```
+
+As migrations pendentes rodam automaticamente quando a API sobe.
+
+## Deploy (Railway)
+Três serviços no mesmo projeto, cada um com seu `Dockerfile`:
+
+| Serviço    | Root directory | Variáveis principais |
+|------------|----------------|----------------------|
+| `frontend` | `/frontend`    | `VITE_API_URL` (URL pública da API + `/api`, usada no build) |
+| `api`      | `/backend`     | `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN` (URL do frontend), `TZ` |
+| `Postgres` | —              | banco gerenciado pelo Railway |
 
 ### Contas de demonstração (senha `senha123`)
 | Perfil   | E-mail                    | Observação               |
@@ -60,6 +81,5 @@ Acesso ao prontuário exige **vínculo assistencial** (ao menos uma consulta ent
 ## Próximos passos sugeridos
 - Vídeo real entre participantes (WebRTC + sinalização via WebSocket, ou serviço como Daily/Twilio)
 - Assinatura ICP-Brasil real (certificado A1/A3 / nuvem) no lugar do PIN simulado
-- PostgreSQL + migrations (hoje `synchronize: true` com SQLite, apenas para desenvolvimento)
 - Pagamento das consultas avulsas, notificações por e-mail/WhatsApp, testes automatizados
 - Trilha de auditoria de acesso ao prontuário (LGPD / CFM)
